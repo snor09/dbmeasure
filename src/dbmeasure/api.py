@@ -126,6 +126,7 @@ def create_app(config: Config, store: Store) -> FastAPI:
             "resolution": resolution,
             "count": len(points),
             "points": points,
+            "events": store.sounds_between(start_ts, end_ts),
         }
 
     @app.get("/api/stats/day")

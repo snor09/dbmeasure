@@ -172,6 +172,17 @@ class Store:
             for row in rows
         ]
 
+    def sounds_between(self, start: int, end: int) -> list[dict[str, Any]]:
+        """Suoni in corso in qualche momento del periodo, anche se iniziati prima."""
+        with self.connect() as conn:
+            rows = conn.execute(
+                "SELECT category, start_ts, end_ts FROM events "
+                # Il limite inferiore usa la chiave primaria ed evita di leggere tutto.
+                "WHERE start_ts BETWEEN ? AND ? AND end_ts > ? ORDER BY start_ts",
+                (start - 86400, end, start),
+            ).fetchall()
+        return [dict(row) for row in rows]
+
     def active_events(self, since: int) -> list[str]:
         """Suoni sentiti dopo `since`."""
         with self.connect() as conn:

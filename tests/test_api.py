@@ -69,6 +69,16 @@ def test_events_endpoint(config, store: Store):
     assert client.get("/api/events", params={"date": "ieri"}).status_code == 400
 
 
+def test_levels_include_the_sounds_of_the_period(config, store: Store):
+    store.save_event(Event("Musica", 900, 1100, 70.0, 40.0))  # iniziato prima
+    store.save_event(Event("Cane", 1500, 1510, 70.0, 40.0, 3))
+    store.save_event(Event("Voci", 100, 1000, 70.0, 40.0))  # gia' finito
+    store.save_event(Event("Cane", 3000, 3010, 70.0, 40.0, 3))  # dopo
+    client = TestClient(create_app(config, store))
+    data = client.get("/api/levels", params={"start": 1000, "end": 2000, "resolution": "1s"}).json()
+    assert [(e["category"], e["start_ts"]) for e in data["events"]] == [("Musica", 900), ("Cane", 1500)]
+
+
 def test_status_lists_sounds_and_what_is_heard_now(config, store: Store):
     now = int(time.time())
     store.insert_sample(now, SampleMetrics(60, 50, 70, -40, -40))

@@ -31,6 +31,7 @@ function fmtDuration(seconds) {
 }
 
 let levelChart = null;
+let pointSources = [];  // per ogni punto del grafico, i suoni sentiti in quel tratto
 let sounds = [];  // moduli attivi, dal server
 let labels = {};  // traduzione delle etichette del modello
 let day = { start: 0, end: 86400, events: [] };
@@ -160,12 +161,32 @@ function createLevelChart() {
           backgroundColor: token("color-paper-3"), borderColor: token("color-rule-2"),
           borderWidth: 1, cornerRadius: 6, padding: 10,
           titleColor: ink, bodyColor: ink, titleFont: sans, bodyFont: mono,
+          footerColor: token("color-accent"), footerFont: sans,
           callbacks: {
-            label: (item) => `${item.dataset.label}: ${item.parsed.y.toFixed(1)} dBA`
+            label: (item) => `${item.dataset.label}: ${item.parsed.y.toFixed(1)} dBA`,
+            footer: (items) => {
+              const names = pointSources[items[0]?.dataIndex];
+              return names?.length ? `${T.source}: ${names.join(", ")}` : "";
+            }
           }
         }
       }
     }
+  });
+}
+
+// Ogni punto vale fino al successivo, ma non oltre il passo solito: dove
+// l'acquisizione era ferma non si attribuiscono suoni.
+function sourcesByPoint(points, events) {
+  const gaps = points.slice(1).map((p, i) => p.ts_utc - points[i].ts_utc).sort((a, b) => a - b);
+  const step = gaps[Math.floor(gaps.length / 2)] || 1;
+  const order = sounds.map((s) => s.name);
+  return points.map(({ ts_utc: from }, i) => {
+    const until = Math.min(points[i + 1]?.ts_utc ?? from + step, from + step);
+    const heard = new Set(events
+      .filter((e) => e.start_ts < until && e.end_ts > from)
+      .map((e) => e.category));
+    return [...heard].sort((a, b) => order.indexOf(a) - order.indexOf(b)).map(soundName);
   });
 }
 
@@ -178,6 +199,7 @@ async function loadLevels() {
       `/api/levels?start=${end - seconds}&end=${end}&resolution=${resolution}` +
       `&limit=100000&max_points=${MAX_POINTS}`
     );
+    pointSources = sourcesByPoint(data.points, data.events);
     levelChart.data.labels = data.points.map((p) => fmtTime(p.ts_utc));
     levelChart.data.datasets[0].data = data.points.map((p) => p.leq_a);
     levelChart.data.datasets[1].data = data.points.map((p) => p.max_a);
