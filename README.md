@@ -52,8 +52,9 @@ python -m dbmeasure capture          # listen and record levels and events
 python -m dbmeasure serve --purge    # dashboard, plus daily clean-up of old data
 ```
 
-Open `http://127.0.0.1:8000/`. The dashboard starts in Italian: choose English from the **Lingua**
-menu at the top right, and the browser will remember it. Press Ctrl+C to stop.
+Open `http://127.0.0.1:8000/`. The dashboard opens in the language of your browser, English or
+Italian (English for any other). You can change it from the menu at the top right. Press Ctrl+C to
+stop.
 
 To try it without a microphone, `capture --simulate --blocks 60` records one minute of a test
 signal, and `capture --file sample.wav` listens to a recording.

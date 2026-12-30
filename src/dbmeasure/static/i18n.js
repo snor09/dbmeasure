@@ -88,11 +88,13 @@ const TEXTS = {
 };
 
 function savedLanguage() {
-  // Alcuni browser vietano localStorage: resta l'italiano.
+  // Alcuni browser vietano localStorage: vale la lingua del browser.
   try { return localStorage.getItem("language"); } catch { return null; }
 }
 
-const language = Object.hasOwn(TEXTS, savedLanguage() ?? "") ? savedLanguage() : "it";
+// La scelta dal menu, altrimenti la prima lingua del browser disponibile, altrimenti inglese.
+const language = [savedLanguage(), ...navigator.languages.map((code) => code.split("-")[0]), "en"]
+  .find((code) => Object.hasOwn(TEXTS, code ?? ""));
 const T = TEXTS[language];
 
 document.documentElement.lang = language;
