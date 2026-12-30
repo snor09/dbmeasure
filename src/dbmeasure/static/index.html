@@ -1,0 +1,183 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Cosa fa rumore in casa, adesso e durante la giornata.">
+  <meta name="theme-color" content="#0d1013">
+  <title>dBMeasure, i rumori di casa</title>
+  <link rel="icon" href="/static/favicon.svg" type="image/svg+xml">
+  <link rel="preload" href="/static/fonts/host-grotesk.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+  <header class="bar">
+    <h1>dBMeasure</h1>
+    <p class="subtitle" data-i18n="subtitle">Monitoraggio del livello sonoro, dBA indicativi</p>
+    <label class="field field-inline"><span data-i18n="language">Lingua</span>
+      <select id="language" name="language">
+        <option value="it">Italiano</option>
+        <option value="en">English</option>
+      </select>
+    </label>
+  </header>
+
+  <main class="page">
+    <section class="panel now" id="live" aria-labelledby="now-title">
+      <div class="now-heard">
+        <h2 id="now-title" data-i18n="nowTitle">Cosa fa rumore adesso</h2>
+        <p class="now-answer" id="sounds-note" role="status" data-i18n="loading">Caricamento…</p>
+      </div>
+      <div class="now-level">
+        <h2 data-i18n="currentLevel">Livello attuale</h2>
+        <p class="reading"><span id="live-value">--</span> <span class="unit">dBA</span></p>
+        <p class="note" id="live-time" data-i18n="noData">nessun dato</p>
+      </div>
+      <ul class="sounds" id="sounds"></ul>
+    </section>
+
+    <section class="panel" aria-labelledby="day-title">
+      <div class="panel-head">
+        <h2 id="day-title" data-i18n="dayTitle">Rumori del giorno</h2>
+        <div class="controls">
+          <label class="field"><span data-i18n="date">Data</span> <input type="date" id="date" name="date"></label>
+          <label class="field"><span data-i18n="sound">Suono</span>
+            <select id="sound" name="sound"><option value="" data-i18n="all">Tutti</option></select>
+          </label>
+          <button type="button" class="button" id="export-open" aria-haspopup="dialog" data-i18n="export">Esporta</button>
+        </div>
+      </div>
+      <table class="register">
+        <thead>
+          <tr>
+            <th data-i18n="sound">Suono</th>
+            <th class="lane-head"><span class="visually-hidden" data-i18n="when">Quando</span><span class="hours" id="hours" aria-hidden="true"></span></th>
+            <th class="number" data-i18n="times">Volte</th>
+            <th class="number" data-i18n="totalDuration">Durata totale</th>
+            <th class="number" data-i18n="peakDba">Picco (dBA)</th>
+            <th class="number" data-i18n="lastTime">Ultima volta</th>
+          </tr>
+        </thead>
+        <tbody id="summary"><tr><td class="empty" colspan="6" data-i18n="loading">Caricamento…</td></tr></tbody>
+      </table>
+      <div class="stats">
+        <div class="stats-title">
+          <h3><span data-i18n="statsTitle">Statistiche del livello</span> <span id="s-date"></span></h3>
+          <button type="button" class="info" id="stats-info" popovertarget="stats-help"><span aria-hidden="true">i</span><span class="visually-hidden" data-i18n="statsHelp">Cosa significano</span></button>
+        </div>
+        <div class="help" id="stats-help" popover>
+          <p data-i18n="helpIntro">Livelli in dBA di tutta la giornata.</p>
+          <dl>
+            <dt>Leq</dt><dd data-i18n="helpLeq">Livello medio. I rumori forti pesano di più, anche se brevi.</dd>
+            <dt>Min, Max</dt><dd data-i18n="helpMinMax">Il momento più silenzioso e quello più rumoroso.</dd>
+            <dt>L10</dt><dd data-i18n="helpL10">Superato solo per il 10% del tempo: i momenti più rumorosi.</dd>
+            <dt>L50</dt><dd data-i18n="helpL50">Superato per metà del tempo: il livello tipico.</dd>
+            <dt>L90</dt><dd data-i18n="helpL90">Superato per il 90% del tempo: il rumore di fondo.</dd>
+          </dl>
+        </div>
+        <dl>
+          <div><dt>Leq</dt><dd id="s-leq">--</dd></div>
+          <div><dt>Min</dt><dd id="s-min">--</dd></div>
+          <div><dt>Max</dt><dd id="s-max">--</dd></div>
+          <div><dt>L10</dt><dd id="s-l10">--</dd></div>
+          <div><dt>L50</dt><dd id="s-l50">--</dd></div>
+          <div><dt>L90</dt><dd id="s-l90">--</dd></div>
+        </dl>
+      </div>
+    </section>
+
+    <div class="split">
+      <section class="panel" aria-labelledby="list-title">
+        <div class="panel-head"><h2 id="list-title" data-i18n="list">Elenco</h2></div>
+        <div class="scroll" tabindex="0" role="region" aria-labelledby="list-title">
+          <table class="events">
+            <thead>
+              <tr>
+                <th data-i18n="time">Ora</th>
+                <th data-i18n="sound">Suono</th>
+                <th data-i18n="detail">Dettaglio</th>
+                <th class="number" data-i18n="duration">Durata</th>
+                <th class="number" data-i18n="peakDba">Picco (dBA)</th>
+                <th class="number" data-i18n="backgroundDba">Fondo (dBA)</th>
+              </tr>
+            </thead>
+            <tbody id="events"><tr><td class="empty" colspan="6" data-i18n="loading">Caricamento…</td></tr></tbody>
+          </table>
+        </div>
+      </section>
+
+      <section class="panel" aria-labelledby="level-title">
+        <div class="panel-head">
+          <h2 id="level-title" data-i18n="levelTitle">Livello sonoro</h2>
+          <div class="controls">
+            <label class="field"><span data-i18n="range">Intervallo</span>
+              <select id="range" name="range">
+                <option value="3600" data-i18n="hour1">Ultima ora</option>
+                <option value="21600" data-i18n="hours6">Ultime 6 ore</option>
+                <option value="86400" data-i18n="hours24" selected>Ultime 24 ore</option>
+              </select>
+            </label>
+            <label class="field"><span data-i18n="resolution">Dettaglio</span>
+              <select id="resolution" name="resolution">
+                <option value="1s" data-i18n="maximum" selected>Massimo</option>
+                <option value="10m" id="bucket-option">10 minuti</option>
+              </select>
+            </label>
+          </div>
+        </div>
+        <div class="chart-container">
+          <canvas id="chart" role="img" aria-labelledby="level-title"></canvas>
+        </div>
+      </section>
+    </div>
+  </main>
+
+  <footer class="foot"><span id="status-line" data-i18n="loading">Caricamento…</span></footer>
+  <div class="tip" id="tip" hidden></div>
+
+  <dialog class="dialog" id="export" aria-labelledby="export-title">
+    <form id="export-form">
+      <h2 id="export-title" data-i18n="exportTitle">Esporta i dati</h2>
+      <fieldset>
+        <legend data-i18n="period">Periodo</legend>
+        <div class="pair">
+          <label class="field"><span data-i18n="fromDay">Dal giorno</span> <input type="date" id="x-start" name="start" required></label>
+          <label class="field"><span data-i18n="toDay">Al giorno</span> <input type="date" id="x-end" name="end" required></label>
+        </div>
+        <div class="quick">
+          <button type="button" class="button quiet" data-days="1" data-i18n="todayOnly">Oggi</button>
+          <button type="button" class="button quiet" data-days="7" data-i18n="days7">Ultimi 7 giorni</button>
+          <button type="button" class="button quiet" data-days="30" data-i18n="days30">Ultimi 30 giorni</button>
+        </div>
+      </fieldset>
+      <fieldset>
+        <legend data-i18n="hoursTitle">Fascia oraria</legend>
+        <div class="pair">
+          <label class="field"><span data-i18n="fromHour">Dalle</span> <input type="time" id="x-from" name="from" aria-describedby="hours-hint"></label>
+          <label class="field"><span data-i18n="toHour">Alle</span> <input type="time" id="x-to" name="to" aria-describedby="hours-hint"></label>
+        </div>
+        <p class="note" id="hours-hint" data-i18n="hoursHint">Vuota: giornata intera.</p>
+      </fieldset>
+      <label class="field"><span data-i18n="sound">Suono</span>
+        <select id="x-sound" name="sound"><option value="" data-i18n="all">Tutti</option></select>
+      </label>
+      <fieldset class="formats">
+        <legend data-i18n="format">Formato</legend>
+        <label><input type="radio" name="kind" value="xlsx" checked> <span><b>Excel</b> <span data-i18n="aboutXlsx">riepilogo, elenco, livelli e grafici</span></span></label>
+        <label><input type="radio" name="kind" value="html"> <span><b>Report</b> <span data-i18n="aboutReport">da stampare o salvare in PDF</span></span></label>
+        <label><input type="radio" name="kind" value="csv"> <span><b>CSV</b> <span data-i18n="aboutCsv">solo l'elenco dei rumori</span></span></label>
+      </fieldset>
+      <p class="problem" id="export-problem" role="alert"></p>
+      <div class="actions">
+        <button type="button" class="button quiet" id="export-close" data-i18n="cancel">Annulla</button>
+        <button type="submit" class="button primary" id="export-run" data-i18n="export">Esporta</button>
+      </div>
+    </form>
+  </dialog>
+
+  <script src="/static/chart.umd.min.js"></script>
+  <script src="/static/i18n.js"></script>
+  <script src="/static/icons.js"></script>
+  <script src="/static/app.js"></script>
+</body>
+</html>

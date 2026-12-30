@@ -1,0 +1,10 @@
+numpy>=1.26
+scipy>=1.11
+PyYAML>=6.0
+FastAPI>=0.110
+uvicorn>=0.27
+tzdata>=2024.1
+XlsxWriter>=3.2
+sounddevice>=0.4.10
+# Dalla 2.2 alla 2.5 il modello puo' andare in crash su ARM64.
+ai-edge-litert==2.1.6; platform_machine != "armv7l"

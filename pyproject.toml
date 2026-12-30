@@ -1,0 +1,15 @@
+[project]
+name = "dbmeasure"
+version = "0.1.0"
+description = "Home noise monitor: sound levels, sound recognition and a local dashboard"
+readme = "README.md"
+license = { text = "MIT" }
+requires-python = ">=3.11"
+
+[tool.setuptools]
+package-dir = { "" = "src" }
+packages = ["dbmeasure"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["src"]

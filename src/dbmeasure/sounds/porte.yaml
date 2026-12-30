@@ -1,0 +1,6 @@
+name: Porte e colpi
+name_en: Doors and knocks
+icon: door-closed
+labels: [Knock, Door, Slam, "Thump, thud", Bang, Hammer, "Smash, crash", Doorbell, Ding-dong]
+min_score: 0.3
+gap_seconds: 30

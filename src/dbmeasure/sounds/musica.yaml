@@ -1,0 +1,9 @@
+name: Musica
+name_en: Music
+icon: music
+labels: [Music]
+min_score: 0.5
+average_seconds: 5
+min_seconds: 5
+gap_seconds: 60
+hidden_by: Chitarra     # chi suona la chitarra fa anche musica: si segna una volta

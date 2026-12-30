@@ -1,0 +1,8 @@
+name: Cane
+name_en: Dog
+icon: dog
+labels: [Dog, Bark, Yip, Howl, Bow-wow, Growling, Whimper (dog)]
+min_score: 0.2
+gap_seconds: 30         # una pausa piu' lunga separa due eventi
+count_as: abbai         # conta i colpi brevi e li chiama cosi'
+count_as_en: barks

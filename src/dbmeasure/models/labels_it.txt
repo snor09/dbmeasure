@@ -1,0 +1,521 @@
+Voce
+Voce di bambino
+Conversazione
+Narrazione, monologo
+Balbettio di neonato
+Voce sintetica
+Grido
+Urlo profondo
+Grido di gioia
+Urlo
+Grida di bambini
+Strillo
+Sussurro
+Risata
+Risata di neonato
+Risatina
+Risatina soffocata
+Risata fragorosa
+Risata sommessa
+Pianto, singhiozzi
+Pianto di neonato
+Piagnucolio
+Lamento, gemito
+Sospiro
+Canto
+Coro
+Yodel
+Canto ritmato
+Mantra
+Canto di bambino
+Canto sintetico
+Rap
+Canto a bocca chiusa
+Gemito
+Grugnito
+Fischio (persona)
+Respiro
+Respiro sibilante
+Russare
+Sussulto
+Ansimare
+Sbuffo
+Tosse
+Raschiarsi la gola
+Starnuto
+Tirare su col naso
+Corsa
+Passi strascicati
+Passi
+Masticazione
+Morso
+Gargarismi
+Brontolio di stomaco
+Rutto
+Singhiozzo
+Peto
+Mani
+Schiocco di dita
+Battito di mani
+Battito cardiaco
+Soffio al cuore
+Acclamazioni
+Applauso
+Chiacchiericcio
+Folla
+Brusio di voci
+Bambini che giocano
+Animale
+Animali domestici
+Cane
+Abbaio
+Guaito breve
+Ululato
+Bau bau
+Ringhio
+Guaito (cane)
+Gatto
+Fusa
+Miagolio
+Soffio, sibilo
+Lamento di gatto
+Animali da fattoria
+Cavallo
+Rumore di zoccoli
+Nitrito
+Bovini
+Muggito
+Campanaccio
+Maiale
+Grugnito di maiale
+Capra
+Belato
+Pecora
+Pollame
+Gallina, gallo
+Chioccio
+Canto del gallo
+Tacchino
+Verso del tacchino
+Anatra
+Qua qua
+Oca
+Verso dell'oca
+Animali selvatici
+Grandi felini
+Ruggito
+Uccello
+Canto di uccelli
+Cinguettio
+Verso rauco di uccello
+Piccione, colomba
+Tubare
+Corvo
+Gracchio
+Gufo
+Verso del gufo
+Battito d'ali
+Canidi, cani, lupi
+Roditori, topi
+Topo
+Zampettio
+Insetto
+Grillo
+Zanzara
+Mosca
+Ronzio
+Ape, vespa
+Rana
+Gracidio
+Serpente
+Tintinnio, sonaglio
+Canto di balena
+Musica
+Strumento musicale
+Strumento a corde pizzicate
+Chitarra
+Chitarra elettrica
+Basso
+Chitarra acustica
+Steel guitar, slide guitar
+Tapping (tecnica chitarra)
+Pennata, strumming
+Banjo
+Sitar
+Mandolino
+Cetra
+Ukulele
+Tastiera musicale
+Pianoforte
+Piano elettrico
+Organo
+Organo elettronico
+Organo Hammond
+Sintetizzatore
+Campionatore
+Clavicembalo
+Percussioni
+Batteria
+Batteria elettronica
+Tamburo
+Rullante
+Colpo sul bordo del tamburo
+Rullo di tamburi
+Grancassa
+Timpani
+Tabla
+Piatti
+Charleston
+Woodblock
+Tamburello
+Sonaglio (strumento)
+Maracas
+Gong
+Campane tubolari
+Percussioni a bacchetta
+Marimba, xilofono
+Glockenspiel
+Vibrafono
+Steel drum
+Orchestra
+Ottoni
+Corno francese
+Tromba
+Trombone
+Strumento ad arco
+Sezione d'archi
+Violino
+Pizzicato
+Violoncello
+Contrabbasso
+Strumento a fiato
+Flauto
+Sassofono
+Clarinetto
+Arpa
+Campana
+Campana di chiesa
+Sonagli natalizi
+Campanello di bicicletta
+Diapason
+Scampanellio
+Campanelle a vento
+Concerto di campane
+Armonica
+Fisarmonica
+Cornamusa
+Didgeridoo
+Shofar
+Theremin
+Campana tibetana
+Scratch (tecnica DJ)
+Musica pop
+Musica hip hop
+Beatbox
+Musica rock
+Heavy metal
+Punk rock
+Grunge
+Rock progressivo
+Rock and roll
+Rock psichedelico
+Rhythm and blues
+Soul
+Reggae
+Country
+Swing
+Bluegrass
+Funk
+Musica folk
+Musica mediorientale
+Jazz
+Disco
+Musica classica
+Opera
+Musica elettronica
+House
+Techno
+Dubstep
+Drum and bass
+Elettronica
+Musica elettronica da ballo
+Musica ambient
+Trance
+Musica latinoamericana
+Salsa
+Flamenco
+Blues
+Musica per bambini
+Musica new age
+Musica vocale
+A cappella
+Musica africana
+Afrobeat
+Musica cristiana
+Gospel
+Musica asiatica
+Musica carnatica
+Musica di Bollywood
+Ska
+Musica tradizionale
+Musica indipendente
+Canzone
+Musica di sottofondo
+Sigla
+Jingle
+Colonna sonora
+Ninna nanna
+Musica da videogioco
+Musica natalizia
+Musica da ballo
+Musica da matrimonio
+Musica allegra
+Musica triste
+Musica dolce
+Musica emozionante
+Musica rabbiosa
+Musica spaventosa
+Vento
+Fruscio di foglie
+Vento sul microfono
+Temporale
+Tuono
+Acqua
+Pioggia
+Goccia di pioggia
+Pioggia battente su una superficie
+Ruscello
+Cascata
+Oceano
+Onde
+Vapore
+Gorgoglio
+Fuoco
+Crepitio
+Veicolo
+Barca
+Barca a vela
+Barca a remi, canoa, kayak
+Motoscafo
+Nave
+Veicolo a motore (strada)
+Automobile
+Clacson
+Colpo di clacson
+Allarme auto
+Alzacristalli elettrici
+Sbandata
+Stridio di gomme
+Auto di passaggio
+Auto da corsa
+Camion
+Freno ad aria
+Tromba ad aria, clacson di camion
+Segnale di retromarcia
+Furgone dei gelati
+Autobus
+Mezzo di soccorso
+Sirena della polizia
+Sirena dell'ambulanza
+Sirena dei pompieri
+Motocicletta
+Rumore del traffico
+Trasporto su rotaia
+Treno
+Fischio del treno
+Tromba del treno
+Vagone ferroviario
+Stridio di ruote del treno
+Metropolitana
+Velivolo
+Motore di aereo
+Motore a reazione
+Elica
+Elicottero
+Aeroplano
+Bicicletta
+Skateboard
+Motore
+Motore leggero (acuto)
+Trapano del dentista
+Tosaerba
+Motosega
+Motore medio
+Motore pesante (grave)
+Battito in testa del motore
+Avviamento del motore
+Motore al minimo
+Accelerata
+Porta
+Campanello di casa
+Din don
+Porta scorrevole
+Porta sbattuta
+Bussare
+Colpetto
+Cigolio acuto
+Apertura o chiusura di un'anta
+Apertura o chiusura di un cassetto
+Stoviglie e pentole
+Posate
+Tritare il cibo
+Friggere
+Forno a microonde
+Frullatore
+Rubinetto
+Lavandino
+Vasca da bagno
+Asciugacapelli
+Sciacquone
+Spazzolino da denti
+Spazzolino elettrico
+Aspirapolvere
+Cerniera lampo
+Tintinnio di chiavi
+Moneta che cade
+Forbici
+Rasoio elettrico
+Mescolare le carte
+Digitazione
+Macchina da scrivere
+Tastiera del computer
+Scrittura a mano
+Allarme
+Telefono
+Squillo del telefono
+Suoneria
+Composizione di un numero
+Tono di linea libera
+Segnale di occupato
+Sveglia
+Sirena
+Sirena della protezione civile
+Cicalino
+Rilevatore di fumo
+Allarme antincendio
+Sirena da nebbia
+Fischietto
+Fischio a vapore
+Meccanismi
+Cricchetto
+Orologio
+Ticchettio singolo
+Tic tac
+Ingranaggi
+Carrucole
+Macchina da cucire
+Ventilatore
+Aria condizionata
+Registratore di cassa
+Stampante
+Macchina fotografica
+Fotocamera reflex
+Attrezzi
+Martello
+Martello pneumatico
+Segare
+Limare
+Levigare
+Utensile elettrico
+Trapano
+Esplosione
+Sparo
+Mitragliatrice
+Raffica di spari
+Artiglieria
+Pistola giocattolo
+Fuochi d'artificio
+Petardo
+Scoppio
+Eruzione
+Boato
+Legno
+Colpo d'ascia
+Scheggiarsi del legno
+Schiocco, crepa
+Vetro
+Tintinnio di bicchieri
+Vetro in frantumi
+Liquido
+Schizzo
+Sciabordio
+Rumore viscido
+Gocciolio
+Versare
+Rivolo d'acqua
+Fiotto
+Riempimento con liquido
+Spruzzo
+Pompa
+Mescolare
+Bollire
+Sonar
+Freccia
+Fruscio veloce
+Tonfo
+Tonfo sordo
+Accordatore elettronico
+Effetto per strumenti
+Effetto chorus
+Rimbalzo del pallone da basket
+Botto
+Schiaffo
+Colpo forte
+Schianto
+Rottura
+Rimbalzo
+Frusta
+Sbattere (ali, stoffa)
+Graffio
+Raschiare
+Strofinio
+Rotolare
+Schiacciare
+Accartocciare
+Strappo
+Bip
+Ping (suono metallico breve)
+Din
+Clangore
+Stridio
+Scricchiolio
+Fruscio
+Ronzio di motorino
+Acciottolio
+Sfrigolio
+Clic
+Rumore ritmico metallico
+Rombo
+Plop
+Tintinnio
+Ronzio continuo
+Sibilo vibrante
+Boing
+Sgranocchiare
+Silenzio
+Onda sinusoidale
+Armonica (suono)
+Tono modulato
+Effetto sonoro
+Impulso
+Interno, stanza piccola
+Interno, stanza grande
+Interno, luogo pubblico
+Esterno, città
+Esterno, natura
+Riverbero
+Eco
+Rumore
+Rumore ambientale
+Scarica statica
+Ronzio elettrico
+Distorsione
+Ritorno in cuffia
+Cacofonia
+Rumore bianco
+Rumore rosa
+Pulsazione
+Vibrazione
+Televisione
+Radio
+Registrazione sul campo

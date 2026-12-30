@@ -1,0 +1,8 @@
+name: Voci
+name_en: Voices
+icon: message-circle
+labels: [Speech, Conversation, "Child speech, kid speaking", Shout, Yell, Children shouting, Screaming, Laughter]
+min_score: 0.4
+average_seconds: 3
+min_seconds: 3
+gap_seconds: 60

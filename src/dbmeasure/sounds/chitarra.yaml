@@ -1,0 +1,20 @@
+name: Chitarra
+name_en: Guitar
+icon: guitar
+labels:
+  - Guitar
+  - Acoustic guitar
+  - Electric guitar
+  - Steel guitar, slide guitar
+  - Plucked string instrument
+  - Strum
+  - Tapping (guitar technique)
+  - Ukulele
+  - Banjo
+  - Mandolin
+# Il punteggio e' basso ma costante quando si suona, quasi nullo con le
+# canzoni: per questo conta la media su piu' secondi.
+min_score: 0.1
+average_seconds: 8
+min_seconds: 5
+gap_seconds: 60

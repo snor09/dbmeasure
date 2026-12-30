@@ -1,0 +1,86 @@
+/* Colori, misure e regole comuni della dashboard. */
+:root {
+  color-scheme: dark;
+
+  /* Fondo grafite: pagina, riquadri, incavi */
+  --color-paper: oklch(17% 0.008 250);
+  --color-paper-2: oklch(21% 0.009 250);
+  --color-paper-3: oklch(13.5% 0.007 250);
+  --color-rule: oklch(31% 0.01 250);
+  --color-rule-2: oklch(42% 0.012 250);
+
+  /* Testo */
+  --color-ink: oklch(95% 0.005 250);
+  --color-ink-2: oklch(83% 0.008 250);
+  --color-muted: oklch(71% 0.01 250);
+  --color-bad: oklch(70% 0.17 25);
+
+  /* Ambra: chi fa rumore. Blu: cio' che lo strumento misura. */
+  --color-accent: oklch(82% 0.15 80);
+  --color-accent-soft: oklch(29% 0.05 80);
+  --color-cool: oklch(77% 0.12 245);
+  --color-cool-dim: oklch(58% 0.09 245);
+  --color-cool-wash: oklch(77% 0.12 245 / 0.2);
+
+  --font-body: "Host Grotesk", system-ui, sans-serif;
+  --font-outlier: "Atkinson Hyperlegible Mono", ui-monospace, monospace;
+  --text-xs: 0.75rem;
+  --text-sm: 0.875rem;
+  --text-md: 1rem;
+  --text-lg: 1.2rem;
+  --tracking-display: -0.03em;
+
+  --space-2xs: 4px;
+  --space-xs: 8px;
+  --space-sm: 12px;
+  --space-md: 16px;
+  --space-lg: 24px;
+  --space-xl: 40px;
+  --rule-hair: 1px;
+  --radius-card: 10px;
+  --radius-pill: 6px;
+
+  --dur-micro: 120ms;
+  --dur-short: 220ms;
+  --ease-out: cubic-bezier(0.2, 0.9, 0.3, 1);
+  --z-base: 1;
+  --z-tooltip: 10;
+}
+
+*, ::before, ::after { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  overflow-x: clip;
+  background: var(--color-paper);
+  color: var(--color-ink);
+  font: 400 var(--text-md)/1.55 var(--font-body);
+}
+
+h1, h2, h3 {
+  margin: 0;
+  font-size: var(--text-lg);
+  font-weight: 500;
+  letter-spacing: var(--tracking-display);
+  line-height: 1.05;
+}
+
+p { margin: 0; }
+svg { display: block; }
+button, input, select { font: inherit; }
+[hidden] { display: none; }
+:focus-visible { outline: 2px solid var(--color-accent); outline-offset: 2px; }
+
+/* Testo solo per i lettori di schermo */
+.visually-hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, ::before, ::after { transition: none !important; }
+}

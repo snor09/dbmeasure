@@ -1,0 +1,19 @@
+name: Elettrodomestici
+name_en: Appliances
+icon: washing-machine
+labels:
+  - Vacuum cleaner
+  - Blender
+  - Hair dryer
+  - Mechanical fan
+  - Microwave oven
+  - Tools
+  - Power tool
+  - Drill
+  - Engine
+  - Vehicle
+  - Aircraft
+min_score: 0.25
+average_seconds: 5
+min_seconds: 5
+gap_seconds: 60
