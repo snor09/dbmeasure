@@ -1,44 +1,44 @@
-# Configurazione di riferimento: copiare in config.yaml e adattare.
+# Reference configuration: copy to config.yaml and adapt.
 audio:
-  # auto = primo microfono USB, altrimenti quello predefinito del sistema.
-  # In alternativa parte del nome o l'indice: `python -m dbmeasure devices`.
+  # auto = first USB microphone, otherwise the system default.
+  # Or part of the name, or the index: `python -m dbmeasure devices`.
   device: auto
-  channel: 0            # 0 = sinistro, 1 = destro; i microfoni mono hanno solo 0
+  channel: 0            # 0 = left, 1 = right; mono microphones only have 0
   sample_rate: 48000
   block_seconds: 1
 
 calibration:
-  # Valore di partenza: la sensibilita' di un microfono comune non e' nota,
-  # i dBA sono indicativi e si correggono con offset_db.
+  # Starting value: the sensitivity of an ordinary microphone is unknown,
+  # so dBA are approximate and can be corrected with offset_db.
   reference_dbfs_at_94db: -26.0
-  offset_db: 0.0        # regolare dopo confronto con SPL meter
+  offset_db: 0.0        # adjust after comparing with a sound level meter
 
 detection:
   enabled: true
-  gate_db: 6              # quanto un suono supera il fondo per essere analizzato
-  loud_db: 15             # quanto supera il fondo un abbaio contato o un rumore "Altro"
-  min_level_dba: 0        # livello minimo assoluto; 0 = disattivato
-  max_pulse_seconds: 3    # un rumore piu' lungo non e' un singolo abbaio
-  other: true             # registra anche i rumori forti non riconosciuti
-  # I suoni da riconoscere sono i file in src/dbmeasure/sounds/
+  gate_db: 6              # dB above the background for a sound to be analysed
+  loud_db: 15             # dB above the background for a counted bark or an "Other" sound
+  min_level_dba: 0        # absolute minimum level; 0 = off
+  max_pulse_seconds: 3    # a longer sound is not a single bark
+  other: true             # also record loud sounds that are not recognised
+  # The sounds to recognise are the files in src/dbmeasure/sounds/
 
 storage:
-  # Percorso relativo alla cartella di lavoro, o assoluto.
+  # Relative to the working folder, or absolute.
   db_path: measurements.db
   auto_vacuum: incremental
 
 retention:
-  raw_days: 15          # sample a 1 secondo
-  bucket_minutes: 10    # granulita dell'archivio
-  bucket_months: 12     # mesi di archivio (configurabile)
-  purge_time: "03:30"   # ora locale
+  raw_days: 15          # per-second detail
+  bucket_minutes: 10    # resolution of the archive
+  bucket_months: 12     # months of archive
+  purge_time: "03:30"   # local time
 
 timezone: Europe/Rome
 
 web:
-  host: 127.0.0.1       # 0.0.0.0 per accesso dalla LAN
+  host: 127.0.0.1       # 0.0.0.0 to allow access from the local network
   port: 8000
 
 simulation:
-  level_dbfs: -50.0     # livello della sorgente sintetica di test
+  level_dbfs: -50.0     # level of the test signal
   tone_hz: 1000.0

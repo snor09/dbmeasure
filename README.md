@@ -1,30 +1,26 @@
 # dBMeasure
 
-**Cosa fa rumore in casa, quando e quanto.** dBMeasure ascolta una stanza con un comune microfono,
-riconosce i suoni (cane, chitarra, musica, voci, elettrodomestici, porte) e li mostra in una
-dashboard locale, in italiano o in inglese.
+**What is making noise at home, when, and how loud.** dBMeasure listens to a room through an
+ordinary microphone, recognises the sounds (dog, guitar, music, voices, appliances, doors) and
+shows them in a local dashboard, in English or Italian.
 
-*Home noise monitor: it measures the sound level, recognises what is making noise and shows it
-in a local dashboard (Italian and English). No audio is ever stored or sent anywhere.*
+![The dashboard, with sample data](docs/dashboard.png)
 
-![La dashboard con dati di esempio](docs/dashboard.png)
+- **Private**: audio is never stored or sent anywhere. Only levels and events are saved, in a file
+  on your own computer. Once installed, it works without an internet connection.
+- **Modular**: each sound is a small text file. Add a file to recognise a new one.
+- **Exportable**: Excel, CSV or a printable report, by day, period or time of day.
 
-- **Privato**: l'audio non viene salvato ne' inviato. Si registrano solo livelli ed eventi, in un
-  file sul proprio computer. Dopo l'installazione funziona senza internet.
-- **Modulare**: ogni suono e' un piccolo file di testo. Per riconoscerne uno nuovo basta aggiungerlo.
-- **Esportabile**: Excel, CSV o report da stampare, per giorno, periodo o fascia oraria.
+> Readings are **approximate**. They tell you how noisy a place is, but they do not replace a
+> certified sound level meter or an official survey.
 
-> Le misure sono **indicative**: servono a capire quanto rumore c'e', non sostituiscono un
-> fonometro certificato ne' una perizia.
+## Requirements
 
-## Che cosa serve
+- Python 3.11 or later on 64-bit Windows or Linux. A small computer is enough, including ARM boards.
+- Any microphone your system can see: inexpensive USB ones and built-in ones both work. Turn off
+  automatic gain control (AGC) if you can, because it alters the levels.
 
-- Python 3.11 o successivo su Windows o Linux, a 64 bit. Basta un computer piccolo, anche una
-  scheda ARM.
-- Un microfono visto dal sistema: vanno bene quelli USB economici e quelli integrati. Se
-  possibile, disattivare la regolazione automatica del volume (AGC), che altera i livelli.
-
-## Installazione
+## Installation
 
 Windows (PowerShell):
 
@@ -35,7 +31,7 @@ $env:PYTHONPATH = "src"
 .\.venv\Scripts\python.exe -m dbmeasure devices
 ```
 
-Linux (serve PortAudio, su Debian e Ubuntu `sudo apt install libportaudio2 python3-venv`):
+Linux (needs PortAudio; on Debian and Ubuntu `sudo apt install libportaudio2 python3-venv`):
 
 ```bash
 python3 -m venv .venv
@@ -44,128 +40,130 @@ export PYTHONPATH=src
 .venv/bin/python -m dbmeasure devices
 ```
 
-`devices` elenca i microfoni trovati.
+`devices` lists the microphones it found.
 
-## Uso
+## Usage
 
-Servono due programmi, in due finestre del terminale (in entrambe va impostato `PYTHONPATH`).
-Da qui in poi `python` e' quello dentro `.venv`:
+Run two programs in two terminal windows, with `PYTHONPATH` set in both. From here on, `python` is
+the one inside `.venv`:
 
 ```
-python -m dbmeasure capture          # ascolta e registra
-python -m dbmeasure serve --purge    # dashboard, e pulizia giornaliera dei dati vecchi
+python -m dbmeasure capture          # listen and record levels and events
+python -m dbmeasure serve --purge    # dashboard, plus daily clean-up of old data
 ```
 
-Aprire `http://127.0.0.1:8000/`. Ctrl+C per fermare.
+Open `http://127.0.0.1:8000/`. The dashboard starts in Italian: choose English from the **Lingua**
+menu at the top right, and the browser will remember it. Press Ctrl+C to stop.
 
-Per provare senza microfono: `capture --simulate --blocks 60` registra un minuto di segnale di
-prova, `capture --file prova.wav` ascolta una registrazione.
+To try it without a microphone, `capture --simulate --blocks 60` records one minute of a test
+signal, and `capture --file sample.wav` listens to a recording.
 
-## Aggiungere un suono
+## Adding a sound
 
-Ogni suono e' un file in `src/dbmeasure/sounds/`. Per esempio `gatto.yaml`:
+Each sound is a file in `src/dbmeasure/sounds/`. For example, `cat.yaml`:
 
 ```yaml
-name: Gatto
+name: Cat
 icon: cat
-labels: [Gatto, Miagolio]  # etichette del modello, in italiano o in inglese
-min_score: 0.2          # sicurezza richiesta, da 0 a 1
+labels: [Cat, Meow]     # labels of the model, in English or Italian
+min_score: 0.2          # required confidence, from 0 to 1
 ```
 
-Poi riavviare i due programmi. Il modello conosce 521 suoni: `python -m dbmeasure sounds gatto`
-cerca le etichette, e la colonna *Dettaglio* degli eventi "Altro" mostra quella da usare. `icon` e'
-il nome di un disegno in `src/dbmeasure/static/icons.js` oppure un'emoji.
+Then restart both programs. The model knows 521 sounds: `python -m dbmeasure sounds meow` searches
+the labels, and the *Detail* column of "Other" events shows which one to use. `icon` is the name of
+a drawing in `src/dbmeasure/static/icons.js`, or an emoji.
 
-| Chiave facoltativa | Significato | Predefinito |
-|--------------------|-------------|-------------|
-| `average_seconds` | media del punteggio su piu' secondi, per i suoni continui | 1 |
-| `min_seconds` | secondi necessari per registrare l'evento | 1 |
-| `gap_seconds` | pausa che separa due eventi | 30 |
-| `count_as` | conta i colpi brevi e li chiama cosi' (es. `abbai`) | |
-| `hidden_by` | nome del suono che lo copre (la chitarra copre la musica) | |
-| `name_en`, `count_as_en` | testi per la dashboard in inglese | |
-| `enabled` | `false` per spegnerlo senza cancellare il file | true |
+| Optional key | Meaning | Default |
+|--------------|---------|---------|
+| `average_seconds` | average the score over several seconds, for continuous sounds | 1 |
+| `min_seconds` | seconds needed to record an event | 1 |
+| `gap_seconds` | pause that separates two events | 30 |
+| `count_as` | count the short bursts and give them this name (e.g. `barks`) | |
+| `hidden_by` | name of a sound that covers this one (guitar covers music) | |
+| `name_en`, `count_as_en` | texts for the English dashboard, if the others are in Italian | |
+| `enabled` | `false` turns the sound off without deleting the file | true |
 
-Un file sbagliato viene saltato e segnalato nel log.
+A file with mistakes is skipped and reported in the log.
 
-## Esportare i dati
+## Exporting data
 
-Il tasto **Esporta** prepara un giorno o piu' giorni (fino a 366), anche solo per una fascia oraria
-(es. 22:00-07:00, contata nel giorno in cui inizia) o per un solo suono:
+The **Export** button covers one day or several (up to 366), optionally limited to a time of day
+(e.g. 22:00 to 07:00, counted on the day it starts) or to a single sound:
 
-- **Excel**: riepilogo, giorni, rumori e livelli ogni 10 minuti, con grafici;
-- **Report**: pagina da stampare o salvare in PDF dal browser;
-- **CSV**: solo l'elenco dei rumori.
+- **Excel**: summary, days, sounds and 10-minute levels, with charts;
+- **Report**: a page to print or save as PDF from the browser;
+- **CSV**: only the list of sounds.
 
-![Il report delle notti, con dati di esempio](docs/report.png)
+![Night report, with sample data](docs/report.png)
 
-## Configurazione
+## Configuration
 
-Senza configurazione valgono i valori predefiniti. Per cambiarli copiare `config.example.yaml` in
-`config.yaml`: ogni voce e' commentata.
+The defaults work without a configuration file. To change them, copy `config.example.yaml` to
+`config.yaml` and edit it.
 
-| Problema | Rimedio |
-|----------|---------|
-| Microfono sbagliato | in `audio.device` scrivere parte del nome mostrato da `devices` |
-| Livelli sempre troppo alti o bassi | confrontare con un fonometro e correggere `calibration.offset_db` |
-| Suoni lontani o deboli ignorati | abbassare `detection.gate_db` (es. 4) o avvicinare il microfono |
-| Un suono scatta per sbaglio | alzare `min_score` nel suo file |
-| Un suono non viene riconosciuto | abbassare `min_score` nel suo file |
-| Troppi eventi "Altro" | alzare `detection.loud_db`, oppure `other: false` |
-| Eventi troppo spezzettati | alzare `gap_seconds` nel file del suono |
+| Problem | Solution |
+|---------|----------|
+| Wrong microphone | set `audio.device` to part of the name shown by `devices` |
+| Levels always too high or too low | compare with a sound level meter and adjust `calibration.offset_db` |
+| Distant or quiet sounds are missed | lower `detection.gate_db` (e.g. 4) or move the microphone closer |
+| A sound is reported by mistake | raise `min_score` in its file |
+| A sound is not recognised | lower `min_score` in its file |
+| Too many "Other" events | raise `detection.loud_db`, or set `other: false` |
+| Events are split too much | raise `gap_seconds` in the sound's file |
 
-I dati stanno in `measurements.db`: il dettaglio al secondo per 15 giorni, i livelli ogni 10 minuti
-e gli eventi per 12 mesi. `python -m dbmeasure purge --dry-run` mostra che cosa verrebbe cancellato.
+Data is kept in `measurements.db`: per-second detail for 15 days, 10-minute levels and events for
+12 months. `python -m dbmeasure purge --dry-run` shows what would be deleted.
 
-La dashboard risponde solo sul computer dove gira. Per aprirla da altri dispositivi impostare
-`web.host: 0.0.0.0`. **Non c'e' password**: usarla solo in una rete di cui ci si fida, mai esposta
-su internet.
+The dashboard only answers on the computer it runs on. To open it from other devices, set
+`web.host: 0.0.0.0`. **There is no password**: use it only on a network you trust and never expose
+it to the internet.
 
-## Limiti noti
+## Known limits
 
-- Senza taratura i dBA possono scostarsi di diversi decibel da quelli reali.
-- Il riconoscimento puo' sbagliare: un cane in TV vale come un cane, una canzone per sola chitarra
-  come chitarra. La chitarra elettrica distorta puo' risultare "Musica".
-- Registrare suoni in ambienti frequentati da altre persone puo' avere implicazioni legali, anche
-  se l'audio non viene conservato: informare chi e' presente.
+- Without calibration, readings can be several decibels off.
+- Recognition can be wrong: a dog on TV counts as a dog, and a song for solo guitar as a guitar.
+  Distorted electric guitar may be reported as "Music".
+- Monitoring sound where other people live or work may have legal implications, even though no audio
+  is kept. Let them know.
+- Command line output, logs and code comments are in Italian.
 
 ## API
 
-| Endpoint | Descrizione |
+| Endpoint | Description |
 |----------|-------------|
-| `GET /health` | Controllo leggero (`status`, `version`, `time_utc`) |
-| `GET /api/status` | Stato, configurazione, ultimo campione, suoni in corso |
-| `GET /api/levels?start=&end=&resolution=1s\|10m&max_points=` | Livelli nel tempo |
-| `GET /api/events?date=YYYY-MM-DD` | Rumori del giorno |
-| `GET /api/stats/day?date=YYYY-MM-DD` | Leq, minimo, massimo, L10, L50, L90 |
-| `GET /api/labels` | Etichette del modello con traduzione italiana |
-| `GET /api/stream` | Livello in tempo reale (SSE) |
-| `GET /export/{xlsx\|csv\|html}?start=&end=&from=&to=&sound=&lang=it\|en` | Esportazione |
+| `GET /health` | Lightweight check (`status`, `version`, `time_utc`) |
+| `GET /api/status` | Status, configuration, latest sample, sounds heard now |
+| `GET /api/levels?start=&end=&resolution=1s\|10m&max_points=` | Levels over time |
+| `GET /api/events?date=YYYY-MM-DD` | Sounds of a day |
+| `GET /api/stats/day?date=YYYY-MM-DD` | Leq, minimum, maximum, L10, L50, L90 |
+| `GET /api/labels` | Labels of the model with their Italian translation |
+| `GET /api/stream` | Live level (SSE) |
+| `GET /export/{xlsx\|csv\|html}?start=&end=&from=&to=&sound=&lang=it\|en` | Export |
 
-## Sviluppo
+## Development
 
 ```
 python -m pip install -r requirements-dev.txt
 python -m pytest -q
 ```
 
-I test non richiedono un microfono.
+The tests do not need a microphone.
 
 ```
 src/dbmeasure/
-  audio.py     # microfono, segnale di prova, file WAV
-  dsp.py       # ponderazione A, Leq, minimo e massimo
-  classify.py  # riconoscimento dei suoni (YAMNet)
-  sounds/      # un file per ogni suono
-  detect.py    # dai punteggi secondo per secondo agli eventi
-  capture.py   # ciclo di registrazione
-  storage.py   # SQLite, aggregazione e pulizia
-  report*.py   # esportazione
-  api.py       # server web
-  static/      # dashboard, senza dipendenze esterne
+  audio.py     # microphone, test signal, WAV files
+  dsp.py       # A-weighting, Leq, minimum and maximum
+  classify.py  # sound recognition (YAMNet)
+  sounds/      # one file per sound
+  detect.py    # from per-second scores to events
+  capture.py   # recording loop
+  storage.py   # SQLite, aggregation and clean-up
+  report*.py   # export
+  api.py       # web server
+  static/      # dashboard, no external dependencies
 ```
 
-## Licenza
+## License
 
-[MIT](LICENSE). Modello, caratteri, icone e Chart.js hanno le proprie licenze, elencate in
+[MIT](LICENSE). The model, fonts, icons and Chart.js have their own licenses, listed in
 [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md).
